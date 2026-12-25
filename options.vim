@@ -17,4 +17,4 @@ syntax on
 autocmd VimResized * wincmd =
 
 " Vim 9.1+ highlight on yank.
-packadd! hlyank
+silent! packadd! hlyank

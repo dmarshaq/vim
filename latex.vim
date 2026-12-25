@@ -6,7 +6,13 @@ let maplocalleader = " "
 let g:vimtex_compiler_latexmk = #{continuous: 0, aux_dir: '.build'}
 
 " Zathura auto-reloads the pdf when it changes on disk.
-let g:vimtex_view_method = 'zathura'
+" On Windows use SumatraPDF instead (also auto-reloads, supports forward search).
+if has('win32')
+    let g:vimtex_view_general_viewer = 'SumatraPDF'
+    let g:vimtex_view_general_options = '-reuse-instance -forward-search @tex @line @pdf'
+else
+    let g:vimtex_view_method = 'zathura'
+endif
 
 " Formatting through texlab (uses latexindent).
 autocmd FileType tex nnoremap <buffer> <leader>lf :LspFormat<CR>

@@ -1,3 +1,6 @@
+set encoding=utf-8
+scriptencoding utf-8
+
 source ~/.config/vim/options.vim
 source ~/.config/vim/keybinds.vim
 source ~/.config/vim/plugins.vim
